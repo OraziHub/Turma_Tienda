@@ -135,6 +135,27 @@
     .status-dot.online { background-color: #10b981; }
     .status-dot.syncing { background-color: #f59e0b; }
 
+    /* Info Banner Germinar */
+    .cause-banner {
+      background: #fdf5ea; 
+      border: 1px solid #fae1c3;
+      padding: 13px 15px;
+      border-radius: var(--radius-md);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: #9a3412;
+      font-size: 0.88rem;
+      font-weight: 600;
+      line-height: 1.4;
+      box-shadow: 0 2px 8px rgba(196, 130, 52, 0.08);
+    }
+
+    .cause-banner i {
+      flex-shrink: 0;
+      color: var(--color-accent);
+    }
+
     /* Pestañas de Navegación */
     .tabs-nav {
       display: flex;
@@ -581,6 +602,87 @@
       max-height: 240px;
       overflow-y: auto;
     }
+    /* Caja de Datos Bancarios */
+    .line {
+      height:1px; 
+      margin:0 14px; 
+      border-top:1px dashed #fed7aa;
+    }
+    .bank-card {
+      border-radius: var(--radius-md);
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .bank-header {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: #9a3412;
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+    }
+
+    .bank-info-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #ffffff;
+      border: 1px solid #fed7aa;
+      border-radius: var(--radius-sm);
+      padding: 8px 10px;
+    }
+
+    .bank-alias-wrap {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .bank-label {
+      font-size: 0.7rem;
+      font-weight: 600;
+      color: var(--color-text-muted);
+      text-transform: uppercase;
+    }
+
+    .bank-val-alias {
+      font-family: monospace;
+      font-weight: 800;
+      font-size: 0.95rem;
+      color: var(--color-primary);
+    }
+
+    .bank-val-name {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--color-text-main);
+    }
+
+    .btn-copy-alias {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 6px 10px;
+      background: var(--color-primary-light);
+      border: 1px solid var(--color-primary);
+      color: var(--color-primary);
+      font-size: 0.78rem;
+      font-weight: 700;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      transition: all 0.2s ease;
+      flex-shrink: 0;
+    }
+
+    .btn-copy-alias:hover {
+      background: var(--color-primary);
+      color: #fff;
+    }
 
     .btn-wa-action, .btn-mp-action, .btn-close-modal {
       display: flex;
@@ -662,6 +764,37 @@
     <!-- PESTAÑA PEDIDOS -->
     <div class="tab-pane" id="paneOrders">
       <section class="card">
+        <section class="card">        
+        <div class="cause-banner">
+          <i data-lucide="receipt" style="width: 22px; height: 22px;"></i>
+          <span>Pagá al Alias CVU: <strong>Germinar.310</strong> <br/>y subí tu <strong>Comprobante de Pago</strong> adjuntandoló a tu Pedido.</span>
+        </div>
+              <!-- Datos Bancarios para Transferencia -->
+      <div class="bank-card">
+        <div class="bank-header">
+          <i data-lucide="credit-card" style="width:16px;height:16px;"></i>
+          Datos para Transferencia
+        </div>
+        <div class="bank-info-row">
+          <div class="bank-alias-wrap">
+            <span class="bank-label">Alias CVU</span>
+            <span class="bank-val-alias" id="aliasDisplay">Germinar.310</span>
+          </div>
+          <button type="button" class="btn-copy-alias" id="btnCopyAlias" onclick="copyAlias()">
+            <i data-lucide="copy" style="width:14px;height:14px;" id="copyIcon"></i>
+            <span id="copyBtnText">Copiar</span>
+          </button>
+        </div>
+        <div class="bank-info-row">
+          <span class="bank-label">Titular: </span>
+          <span class="bank-val-name">Carolina Reina</span>
+          <br/>
+          <span class="bank-label">DNI: </span>
+          <span class="bank-val-name">27-28345162-9</span>
+        </div>
+      </div>
+
+      <div class="line"></div>
         <h2 class="section-title" style="display:none;"><i data-lucide="list-ordered" style="width:18px;height:18px;"></i> Historial de Pedidos</h2>
         <div id="ordersList"></div>
       </section>
@@ -865,6 +998,22 @@
 
     selectComprador.addEventListener('change', updateTotal);
     selectRetiro.addEventListener('change', updateTotal);
+
+
+    // Función Copiar Alias
+    window.copyAlias = function() {
+      const alias = "Germinar.310";
+      navigator.clipboard.writeText(alias).then(() => {
+        const btnText = document.getElementById('copyBtnText');
+        const originalText = btnText.textContent;
+        btnText.textContent = "¡Copiado!";
+        setTimeout(() => {
+          btnText.textContent = originalText;
+        }, 2000);
+      }).catch(err => {
+        console.error('Error al copiar alias: ', err);
+      });
+    };
 
     // Registro de Pedido
     document.getElementById('btnSubmit').addEventListener('click', async () => {
